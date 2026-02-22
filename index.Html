@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KRUPANIDHI CHURCH OF CHRIST</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-night: #020205;
+            --gold: #D4AF37;
+            --gold-gradient: linear-gradient(135deg, #FFD700 0%, #D4AF37 50%, #B8860B 100%);
+            --text-gray: #a1a1a6;
+            --glass: rgba(255, 255, 255, 0.03);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--bg-night); color: #fff; overflow-x: hidden; line-height: 1.6; }
+
+        /* Starry Background Animation */
+        #stars-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+
+        /* Typography */
+        h1, h2, h3, .gold-text {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed; top: 0; width: 100%; height: 80px;
+            background: rgba(0,0,0,0.85); backdrop-filter: blur(10px);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 5%; z-index: 1000; border-bottom: 1px solid rgba(212,175,55,0.2);
+        }
+
+        .logo-box { display: flex; align-items: center; gap: 15px; }
+
+        .cross-logo {
+            width: 40px; height: 40px;
+            background: #fff; display: flex; align-items: center; justify-content: center;
+            border-radius: 4px; border: 2px solid var(--gold);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+            padding: 0 10%;
+        }
+
+        .hero h1 { font-size: clamp(35px, 7vw, 80px); line-height: 1.1; margin-bottom: 20px; }
+        .hero p { font-size: clamp(16px, 2vw, 22px); color: var(--text-gray); max-width: 800px; }
+
+        /* Info Cards */
+        section { padding: 80px 8%; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+
+        .card {
+            background: var(--glass); padding: 40px; border-radius: 24px;
+            border: 1px solid rgba(255,255,255,0.08); transition: 0.4s;
+        }
+
+        .card:hover { border-color: var(--gold); transform: translateY(-10px); background: rgba(212,175,55,0.05); }
+
+        /* Leadership Images */
+        .profile-box { text-align: center; }
+        .profile-img {
+            width: 100%; max-width: 300px; aspect-ratio: 1/1; object-fit: cover;
+            border-radius: 20px; border: 2px solid var(--gold); margin-bottom: 20px;
+        }
+
+        /* Social Icons */
+        .social-flex { display: flex; gap: 15px; justify-content: center; margin-top: 30px; }
+        .social-btn {
+            width: 45px; height: 45px; background: var(--glass);
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; color: #fff; font-size: 18px; text-decoration: none;
+            border: 1px solid rgba(212,175,55,0.3); transition: 0.3s;
+        }
+        .social-btn:hover { background: var(--gold); color: #000; transform: scale(1.1); }
+
+        /* Maps & Footer */
+        .map-btn {
+            display: inline-block; padding: 12px 25px; border: 1px solid var(--gold);
+            color: var(--gold); text-decoration: none; border-radius: 50px;
+            margin: 10px; transition: 0.3s; font-size: 14px;
+        }
+        .map-btn:hover { background: var(--gold); color: #000; }
+
+        .bible-ref { 
+            font-size: 18px; color: #fff; margin-top: 50px; text-align: center; 
+            max-width: 900px; margin-left: auto; margin-right: auto; line-height: 1.8;
+        }
+
+        footer { background: #000; padding: 60px 5%; text-align: center; border-top: 1px solid rgba(212,175,55,0.1); }
+        
+        @media (max-width: 768px) {
+            nav span { font-size: 12px; }
+            .hero { padding-top: 80px; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="stars-canvas"></canvas>
+
+    <nav>
+        <div class="logo-box">
+            <div class="cross-logo">
+                <i class="fas fa-cross" style="color: #000; font-size: 20px;"></i>
+            </div>
+            <span style="font-weight: 700; letter-spacing: 1px; color: var(--gold);">ROMANS 16:16</span>
+        </div>
+        <div class="nav-links">
+            <a href="tel:9951371977" style="color: var(--gold); text-decoration: none; font-weight: bold; font-size: 14px;">
+                <i class="fas fa-phone"></i> 9951371977
+            </a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1 data-aos="zoom-in">KRUPANIDHI <br>CHURCH OF CHRIST</h1>
+        <p data-aos="fade-up" data-aos-delay="200">Welcome to the Church of Christ. Come as you are and grow in Christ with us.</p>
+        <div class="social-flex" data-aos="fade-up" data-aos-delay="400">
+            <a href="https://www.youtube.com/@KRUPASAGAROFFICIAL" target="_blank" class="social-btn"><i class="fab fa-youtube"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+        </div>
+    </header>
+
+    <section id="mission">
+        <div class="grid">
+            <div class="card" data-aos="fade-up">
+                <h3>Our Aim</h3>
+                <p>To glorify God in all that we do.</p>
+            </div>
+            <div class="card" data-aos="fade-up" data-aos-delay="200">
+                <h3>Our Mission</h3>
+                <p>To make disciples and share the love of Christ.</p>
+            </div>
+            <div class="card" data-aos="fade-up" data-aos-delay="400">
+                <h3>What We Believe</h3>
+                <p>We believe in God’s Word and live by faith, love, and truth.</p>
+            </div>
+        </div>
+        <div class="bible-ref" data-aos="fade-in">
+            <p>"Church of Christ is a Bible-based, evangelistic, and Spirit-empowered church founded by Krupanandam. Today, we gather as one church across many locations, with believers worshiping together each Sunday."</p>
+            <br>
+            <p>We are passionate about taking the Gospel to all nations and helping people grow closer to God. Above all, we express our love for God by loving people—guiding them to experience the transforming grace of Christ.</p>
+        </div>
+    </section>
+
+    <section id="leadership">
+        <h2 style="text-align: center; margin-bottom: 60px;" data-aos="fade-up">Church Leadership</h2>
+        <div class="grid">
+            <div class="profile-box" data-aos="fade-right">
+                <img src="https://drive.google.com/thumbnail?id=1bksm_ICOokBmIaWArjMTlLufsAYqiTe8&sz=w800" class="profile-img" alt="Founder">
+                <h3>Bro Krupanandam</h3>
+                <p style="color: var(--gold);">Founder</p>
+            </div>
+            <div class="profile-box" data-aos="fade-left">
+                <img src="https://drive.google.com/thumbnail?id=1gf4j6Qlzy3pW-SujHOdJkeCnW63AMQMJ&sz=w800" class="profile-img" alt="Pastor">
+                <h3>Bro M Premakumar</h3>
+                <p style="color: var(--gold);">Pastor</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="visit" style="text-align: center;">
+        <h2 data-aos="fade-up">Our Locations</h2>
+        <p style="color: var(--text-gray); margin-bottom: 30px;">Visit us at our branches in Chadalada and Gorinta.</p>
+        <div data-aos="zoom-in">
+            <a href="https://maps.google.com" target="_blank" class="map-btn">Chadalada Location</a>
+            <a href="https://maps.google.com" target="_blank" class="map-btn">Gorinta Location</a>
+        </div>
+    </section>
+
+    <section id="contact" style="background: rgba(212,175,55,0.03); text-align: center;">
+        <h2 data-aos="fade-up">Contact Us</h2>
+        <div style="margin-top: 30px;">
+            <p style="font-size: 18px;">Email: <a href="mailto:mrmks9999@gmail.com" style="color: var(--gold); text-decoration: none;">mrmks9999@gmail.com</a></p>
+            <p style="font-size: 18px; margin-top: 10px;">Call: <a href="tel:9951371977" style="color: var(--gold); text-decoration: none;">+91 9951371977</a></p>
+        </div>
+    </section>
+
+    <footer>
+        <h3 class="gold-text">KRUPANIDHI CHURCH OF CHRIST</h3>
+        <p style="color: var(--text-gray); margin-top: 20px; font-size: 14px;">© 2026 All Rights Reserved. Glory to God.</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        const canvas = document.getElementById('stars-canvas');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+
+        function initStars() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            stars = [];
+            for (let i = 0; i < 200; i++) {
+                stars.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    size: Math.random() * 1.5,
+                    opacity: Math.random(),
+                    speed: Math.random() * 0.05
+                });
+            }
+        }
+
+        function drawStars() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "#fff";
+            stars.forEach(s => {
+                ctx.globalAlpha = s.opacity;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+                ctx.fill();
+                s.opacity += s.speed;
+                if (s.opacity > 1 || s.opacity < 0) s.speed = -s.speed;
+            });
+            requestAnimationFrame(drawStars);
+        }
+
+        window.addEventListener('resize', initStars);
+        initStars();
+        drawStars();
+    </script>
+</body>
+</html>
